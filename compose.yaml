@@ -1,0 +1,73 @@
+# Docker Compose 启动编排：只含两个业务服务，Nacos/MySQL/Redis 复用现有内网服务
+# 使用前复制 .env.example 为 .env 并填写实际值
+name: data-task-system
+
+services:
+  data-task-adapter:
+    image: harbor.cpcwdev.com/data-task-system/data-task-adapter:${IMAGE_TAG:-latest}
+    container_name: data-task-adapter
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "20880:20880"
+    environment:
+      NACOS_SERVER: ${NACOS_SERVER}
+      NACOS_USERNAME: ${NACOS_USERNAME:-}
+      NACOS_PASSWORD: ${NACOS_PASSWORD:-}
+      NACOS_REGISTER_IP: ${HOST_IP}
+      MEDIA_NACOS_NAMESPACE: ${MEDIA_NACOS_NAMESPACE:-dev}
+      NACOS_HTTP_GROUP: ${NACOS_HTTP_GROUP:-DEFAULT_GROUP}
+      NACOS_HTTP_NAMESPACE: ${NACOS_HTTP_NAMESPACE:-dev}
+      DUBBO_SERVICE_DISCOVERY_MIGRATION: ${DUBBO_SERVICE_DISCOVERY_MIGRATION:-FORCE_APPLICATION}
+      MEDIA_BLOCKED_HOSTS: ${MEDIA_BLOCKED_HOSTS:-172.30.0.1,192.168.6.198}
+      DATA_TASK_BASE_URL: ${DATA_TASK_BASE_URL}
+      DATA_TASK_TOKEN: ${DATA_TASK_TOKEN:-}
+      MEDIA_SAME_TOKEN_REDIS_HOST: ${MEDIA_SAME_TOKEN_REDIS_HOST:-}
+      MEDIA_SAME_TOKEN_REDIS_PORT: ${MEDIA_SAME_TOKEN_REDIS_PORT:-6379}
+      MEDIA_SAME_TOKEN_REDIS_PASSWORD: ${MEDIA_SAME_TOKEN_REDIS_PASSWORD:-}
+      MEDIA_SAME_TOKEN_REDIS_DATABASE: ${MEDIA_SAME_TOKEN_REDIS_DATABASE:-2}
+      MEDIA_SAME_TOKEN_KEY: ${MEDIA_SAME_TOKEN_KEY:-global:Authorization:var:same-token}
+      MEDIA_SAME_TOKEN_TIMEOUT: ${MEDIA_SAME_TOKEN_TIMEOUT:-300ms}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sS -o /dev/null --max-time 4 http://127.0.0.1:8080/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 40s
+      retries: 3
+
+  publish-compliance-monitor:
+    image: harbor.cpcwdev.com/data-task-system/publish-compliance-monitor:${IMAGE_TAG:-latest}
+    container_name: publish-compliance-monitor
+    restart: unless-stopped
+    depends_on:
+      data-task-adapter:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+    environment:
+      SERVICE_PORT: 8001
+      REGISTER_IP: ${HOST_IP}
+      NACOS_SERVER: ${NACOS_SERVER}
+      NACOS_USERNAME: ${NACOS_USERNAME:-}
+      NACOS_PASSWORD: ${NACOS_PASSWORD:-}
+      ADAPTER_SERVICE_NAME: ${ADAPTER_SERVICE_NAME:-data-task-adapter}
+      ADAPTER_NACOS_GROUP: ${ADAPTER_NACOS_GROUP:-DEFAULT_GROUP}
+      ADAPTER_NACOS_NAMESPACE: ${ADAPTER_NACOS_NAMESPACE:-dev}
+      DATABASE_URL: ${DATABASE_URL}
+      MAX_CONCURRENT_RUNS: ${MAX_CONCURRENT_RUNS:-2}
+      RUN_TIMEOUT_SECONDS: ${RUN_TIMEOUT_SECONDS:-1800}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
+      BL_TOKEN: ${BL_TOKEN:-}
+      OSS_REGION: ${OSS_REGION:-}
+      OSS_BUCKET_PUBLIC: ${OSS_BUCKET_PUBLIC:-}
+      JZL_KEY: ${JZL_KEY:-}
+    volumes:
+      - ./publish-compliance-monitor/config.json:/app/config.json:ro
+      - ./publish-compliance-monitor/output:/app/output
+      - ./publish-compliance-monitor/.tmp:/app/.tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3

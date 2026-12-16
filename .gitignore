@@ -5,3 +5,8 @@
 
 publish-compliance-monitor
 data-task-adapter
+
+# 部署期本地环境变量（含真实密码/令牌）
+.env
+
+dep-test
