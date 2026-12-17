@@ -1,0 +1,32 @@
+2026-12-17 06:52:39,384 INFO log directory: /app/.tmp/nacos/log/.
+2026-12-17 06:52:39,385 INFO create new rpc client: 515e2760-2266-4019-8289-7c13071320e8
+2026-12-17 06:52:39,385 INFO init app conn labels from client config,None
+2026-12-17 06:52:39,385 INFO init app conn labels from env,{}
+2026-12-17 06:52:39,386 INFO final app conn labels: {}
+2026-12-17 06:52:39,386 INFO rpc client init label, labels : {'source': 'sdk', 'module': 'naming'}
+2026-12-17 06:52:39,387 INFO rpc client register server push request: NotifySubscriberRequest handler: NamingPushRequestHandler
+2026-12-17 06:52:39,387 INFO rpc client register connection listener: NamingGrpcRedoService
+2026-12-17 06:52:39,392 ERROR directory not found: /app/.tmp/nacos/cache/naming/dev
+2026-12-17 06:52:39,393 INFO rpc client register server push request: ConnectResetRequest handler: ConnectResetRequestHandler
+2026-12-17 06:52:39,393 INFO rpc client register server push request: ClientDetectionRequest handler: ClientDetectionRequestHandler
+2026-12-17 06:52:39,394 INFO rpc client start to connect server, server: 192.168.6.198:9848
+2026-12-17 06:52:39,401 INFO connect to server success,labels:{'source': 'sdk', 'module': 'naming'},tenant:dev,connection_id:1797490358428_192.168.0.48_53559
+2026-12-17 06:52:39,491 INFO [get_access_token] AccessToken: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc5NzUwODM1OH0.Vrw_rHLq6eyeVfrOX_LKnlXXCPlNnZksMCldudsY362qTmk0p6gEJWFrHCHQXu6rdvYb55QoqhVeDxHYeE7CIg, TTL: 18000, force_refresh: True
+2026-12-17 06:52:39,504 INFO rpc client successfully connected to server:192.168.6.198:9848, connection_id:1797490358428_192.168.0.48_53559
+2026-12-17 06:52:39,505 INFO register ephemeral instance service_name:data-task, group_name:DEFAULT_GROUP, namespace:dev, instance:Instance(instanceId='', ip='192.168.0.100', port=8001, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='', serviceName='', metadata={})
+2026-12-17 06:52:39,506 INFO rpc client notify [connected] event to listeners
+2026-12-17 06:52:39,508 INFO get service info from cache, key: DEFAULT_GROUP@@data-task，instances:None
+2026-12-17 06:52:39,509 INFO get service info from cache, key: DEFAULT_GROUP@@data-task，instances:None
+2026-12-17 06:52:39,509 INFO subscribe service_name:data-task, group_name:DEFAULT_GROUP, clusters:, namespace:dev
+2026-12-17 06:52:39,511 INFO service key: DEFAULT_GROUP@@data-task was updated to: name='data-task' groupName='DEFAULT_GROUP' clusters='' cacheMillis=10000 hosts=[Instance(instanceId='', ip='192.168.0.100', port=8001, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='DEFAULT_GROUP@@data-task', metadata={})] lastRefTime=1797490358539 checksum='' allIps=False reachProtectionThreshold=False jsonFromServer=''
+2026-12-17 06:52:39,517 INFO current service map size: 1
+2026-12-17 06:52:40,016 INFO receive stream server request, connection_id:1797490358428_192.168.0.48_53559, original info: metadata {
+  type: "NotifySubscriberRequest"
+  clientIp: "192.168.6.198"
+}
+body {
+  value: "{\"headers\":{},\"requestId\":\"306364\",\"serviceInfo\":{\"name\":\"data-task\",\"groupName\":\"DEFAULT_GROUP\",\"clusters\":\"\",\"cacheMillis\":10000,\"hosts\":[{\"ip\":\"192.168.0.100\",\"port\":8001,\"weight\":1.0,\"healthy\":true,\"enabled\":true,\"ephemeral\":true,\"clusterName\":\"DEFAULT\",\"serviceName\":\"DEFAULT_GROUP@@data-task\",\"metadata\":{},\"instanceIdGenerator\":\"simple\",\"instanceHeartBeatTimeOut\":15000,\"ipDeleteTimeout\":30000,\"instanceHeartBeatInterval\":5000}],\"lastRefTime\":1797490359040,\"checksum\":\"\",\"allIPs\":false,\"reachProtectionThreshold\":false,\"valid\":true},\"module\":\"naming\"}"
+}
+
+2026-12-17 06:52:40,019 INFO received naming push service info: name='data-task' groupName='DEFAULT_GROUP' clusters='' cacheMillis=10000 hosts=[Instance(instanceId='', ip='192.168.0.100', port=8001, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='DEFAULT_GROUP@@data-task', metadata={})] lastRefTime=1797490359040 checksum='' allIps=False reachProtectionThreshold=False jsonFromServer='',ackId:306364
+2026-12-17 06:52:40,021 INFO current service map size: 1

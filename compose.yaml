@@ -8,7 +8,7 @@ services:
     container_name: data-task-adapter
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "8081:8080"
       - "20880:20880"
     environment:
       NACOS_SERVER: ${NACOS_SERVER}
@@ -35,9 +35,9 @@ services:
       start_period: 40s
       retries: 3
 
-  publish-compliance-monitor:
-    image: harbor.cpcwdev.com/data-task-system/publish-compliance-monitor:${IMAGE_TAG:-latest}
-    container_name: publish-compliance-monitor
+  data-task:
+    image: harbor.cpcwdev.com/data-task-system/data-task:${IMAGE_TAG:-latest}
+    container_name: data-task
     restart: unless-stopped
     depends_on:
       data-task-adapter:
@@ -62,9 +62,9 @@ services:
       OSS_BUCKET_PUBLIC: ${OSS_BUCKET_PUBLIC:-}
       JZL_KEY: ${JZL_KEY:-}
     volumes:
-      - ./publish-compliance-monitor/config.json:/app/config.json:ro
-      - ./publish-compliance-monitor/output:/app/output
-      - ./publish-compliance-monitor/.tmp:/app/.tmp
+      - ./data-task/config.json:/app/config.json:ro
+      - ./data-task/output:/app/output
+      - ./data-task/.tmp:/app/.tmp
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
       interval: 30s
