@@ -30,3 +30,5 @@ body {
 
 2026-12-17 06:52:40,019 INFO received naming push service info: name='data-task' groupName='DEFAULT_GROUP' clusters='' cacheMillis=10000 hosts=[Instance(instanceId='', ip='192.168.0.100', port=8001, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='DEFAULT_GROUP@@data-task', metadata={})] lastRefTime=1797490359040 checksum='' allIps=False reachProtectionThreshold=False jsonFromServer='',ackId:306364
 2026-12-17 06:52:40,021 INFO current service map size: 1
+2026-12-17 06:55:45,151 INFO deregister ephemeral instance ip:192.168.0.100, port:8001, service_name:data-task, group_name:DEFAULT_GROUP, namespace:dev
+2026-12-17 06:55:45,156 INFO close Nacos python naming grpc client...
