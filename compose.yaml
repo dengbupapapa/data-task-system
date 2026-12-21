@@ -72,11 +72,16 @@ services:
       JZL_KEY: ${JZL_KEY:-}
     volumes:
       - ./data-task/config.json:/app/config.json:ro
-      - ./data-task/output:/app/output
-      - ./data-task/.tmp:/app/.tmp
+      - data-task-output:/app/output
+      - data-task-tmp:/app/.tmp
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
       interval: 30s
       timeout: 5s
       start_period: 20s
       retries: 3
+
+volumes:
+  data-task-output:
+  data-task-tmp:
+
