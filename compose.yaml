@@ -37,7 +37,7 @@ services:
       retries: 3
 
   data-task:
-    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.4
+    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.5
     container_name: data-task
     restart: unless-stopped
     depends_on:
@@ -71,7 +71,6 @@ services:
       OSS_ENDPOINT: ${OSS_ENDPOINT:-}
       JZL_KEY: ${JZL_KEY:-}
     volumes:
-      - ./data-task/config.json:/app/config.json:ro
       - data-task-output:/app/output
       - data-task-tmp:/app/.tmp
     healthcheck:
