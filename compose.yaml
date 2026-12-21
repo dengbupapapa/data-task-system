@@ -43,6 +43,8 @@ services:
     depends_on:
       data-task-adapter:
         condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "${DATA_TASK_PORT:-}:8001"
     environment:
