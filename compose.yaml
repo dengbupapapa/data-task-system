@@ -4,7 +4,7 @@ name: data-task-system
 
 services:
   data-task-adapter:
-    image: harbor.cpcwdev.com/data-task-system/data-task-adapter:${IMAGE_TAG:-latest}
+    image: harbor.cpcwdev.com/data-task-system/data-task-adapter:1.0.1
     container_name: data-task-adapter
     restart: unless-stopped
     ports:
@@ -37,7 +37,7 @@ services:
       retries: 3
 
   data-task:
-    image: harbor.cpcwdev.com/data-task-system/data-task:${IMAGE_TAG:-}
+    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.1
     container_name: data-task
     restart: unless-stopped
     depends_on:

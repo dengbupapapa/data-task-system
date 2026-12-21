@@ -38,3 +38,24 @@
 2026-12-21 02:29:03,165 INFO register ephemeral instance service_name:data-task, group_name:DEFAULT_GROUP, namespace:dev, instance:Instance(instanceId='', ip='192.168.0.48', port=8001, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='', serviceName='', metadata={})
 2026-12-21 02:29:03,166 INFO rpc client notify [connected] event to listeners
 2026-12-21 02:29:03,169 INFO get service info from cache, key: DEFAULT_GROUP@@data-task，instances:[Instance(instanceId='', ip='192.168.0.100', port=8001, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='DEFAULT_GROUP@@data-task', metadata={})]
+2026-12-21 02:32:13,172 INFO deregister ephemeral instance ip:192.168.0.48, port:8001, service_name:data-task, group_name:DEFAULT_GROUP, namespace:dev
+2026-12-21 02:32:13,177 INFO close Nacos python naming grpc client...
+2026-12-21 02:32:27,702 INFO log directory: /app/.tmp/nacos/log/.
+2026-12-21 02:32:27,702 INFO create new rpc client: 17c7dc99-699a-4ab1-b77c-9d3d7fe26e6b
+2026-12-21 02:32:27,703 INFO init app conn labels from client config,None
+2026-12-21 02:32:27,703 INFO init app conn labels from env,{}
+2026-12-21 02:32:27,704 INFO final app conn labels: {}
+2026-12-21 02:32:27,704 INFO rpc client init label, labels : {'source': 'sdk', 'module': 'naming'}
+2026-12-21 02:32:27,704 INFO rpc client register server push request: NotifySubscriberRequest handler: NamingPushRequestHandler
+2026-12-21 02:32:27,705 INFO rpc client register connection listener: NamingGrpcRedoService
+2026-12-21 02:32:27,713 INFO rpc client register server push request: ConnectResetRequest handler: ConnectResetRequestHandler
+2026-12-21 02:32:27,714 INFO rpc client register server push request: ClientDetectionRequest handler: ClientDetectionRequestHandler
+2026-12-21 02:32:27,715 INFO rpc client start to connect server, server: 192.168.6.198:9848
+2026-12-21 02:32:27,719 INFO finish loading name cache, total file size: 1
+2026-12-21 02:32:27,719 INFO [load_cache_from_disk] loaded {1} entries cache from disk.
+2026-12-21 02:32:27,722 INFO connect to server success,labels:{'source': 'sdk', 'module': 'naming'},tenant:dev,connection_id:1797820347574_192.168.0.48_62551
+2026-12-21 02:32:27,813 INFO [get_access_token] AccessToken: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc5NzgzODM0N30.r4grS9537QPlUJRPilZXPZsmlMTyHpQ6RvSpRP7i0A1RmE3bjXzAOAxGgl9jmCU7k5niATjMAbsSdO4nlx4QhA, TTL: 18000, force_refresh: True
+2026-12-21 02:32:27,824 INFO rpc client successfully connected to server:192.168.6.198:9848, connection_id:1797820347574_192.168.0.48_62551
+2026-12-21 02:32:27,825 INFO register ephemeral instance service_name:data-task, group_name:DEFAULT_GROUP, namespace:dev, instance:Instance(instanceId='', ip='192.168.0.48', port=8001, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='', serviceName='', metadata={})
+2026-12-21 02:32:27,825 INFO rpc client notify [connected] event to listeners
+2026-12-21 02:32:27,828 INFO get service info from cache, key: DEFAULT_GROUP@@data-task，instances:[Instance(instanceId='', ip='192.168.0.100', port=8001, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='DEFAULT_GROUP@@data-task', metadata={})]
