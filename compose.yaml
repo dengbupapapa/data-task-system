@@ -4,12 +4,13 @@ name: data-task-system
 
 services:
   data-task-adapter:
-    image: harbor.cpcwdev.com/data-task-system/data-task-adapter:1.0.3
+    image: harbor.cpcwdev.com/data-task-system/data-task-adapter:1.0.4
     container_name: data-task-adapter
     restart: unless-stopped
     ports:
-      - "${DATA_TASK_ADAPTER_PORT:-}:8080"
+      - "${DATA_TASK_ADAPTER_PORT:-}:${DATA_TASK_ADAPTER_PORT:-}"
     environment:
+      SERVICE_PORT: ${DATA_TASK_ADAPTER_PORT:-}
       NACOS_SERVER: ${NACOS_SERVER}
       NACOS_USERNAME: ${NACOS_USERNAME:-}
       NACOS_PASSWORD: ${NACOS_PASSWORD:-}
@@ -30,14 +31,14 @@ services:
       MEDIA_SAME_TOKEN_KEY: ${MEDIA_SAME_TOKEN_KEY:-}
       MEDIA_SAME_TOKEN_TIMEOUT: ${MEDIA_SAME_TOKEN_TIMEOUT:-}
     healthcheck:
-      test: ["CMD-SHELL", "curl -sS -o /dev/null --max-time 4 http://127.0.0.1:8080/ || exit 1"]
+      test: ["CMD-SHELL", "curl -sS -o /dev/null --max-time 4 http://127.0.0.1:${DATA_TASK_ADAPTER_PORT:-}/ || exit 1"]
       interval: 30s
       timeout: 5s
       start_period: 40s
       retries: 3
 
   data-task:
-    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.5
+    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.6
     container_name: data-task
     restart: unless-stopped
     depends_on:
@@ -46,9 +47,9 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "${DATA_TASK_PORT:-}:8001"
+      - "${DATA_TASK_PORT:-}:${DATA_TASK_PORT:-}"
     environment:
-      SERVICE_PORT: 8001
+      SERVICE_PORT: ${DATA_TASK_PORT:-}
       REGISTER_IP: ${HOST_IP}
       NACOS_SERVER: ${NACOS_SERVER}
       NACOS_USERNAME: ${NACOS_USERNAME:-}
@@ -74,7 +75,7 @@ services:
       - data-task-output:/app/output
       - data-task-tmp:/app/.tmp
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${DATA_TASK_PORT:-}/health', timeout=3)"]
       interval: 30s
       timeout: 5s
       start_period: 20s
