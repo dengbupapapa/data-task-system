@@ -38,7 +38,7 @@ services:
       retries: 3
 
   data-task:
-    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.10
+    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.12
     container_name: data-task
     restart: unless-stopped
     depends_on:
