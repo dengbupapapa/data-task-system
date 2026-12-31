@@ -30,15 +30,36 @@ services:
       MEDIA_SAME_TOKEN_REDIS_DATABASE: ${MEDIA_SAME_TOKEN_REDIS_DATABASE:-}
       MEDIA_SAME_TOKEN_KEY: ${MEDIA_SAME_TOKEN_KEY:-}
       MEDIA_SAME_TOKEN_TIMEOUT: ${MEDIA_SAME_TOKEN_TIMEOUT:-}
+      # 应用日志与 Nacos 客户端日志落盘到 /app/logs（已 bind 挂载到宿主机固定目录）。
+      # 应用日志走 Spring Boot 原生滚动：单文件 10MB、保留 7 天、总量 100MB 封顶；
+      # Nacos 客户端经 JVM 参数改向 /app/logs/nacos，单文件 10MB、每类保留 7 个归档。
+      LOGGING_FILE_NAME: /app/logs/app.log
+      LOGGING_LOGBACK_ROLLINGPOLICY_MAX_FILE_SIZE: 10MB
+      LOGGING_LOGBACK_ROLLINGPOLICY_MAX_HISTORY: "7"
+      LOGGING_LOGBACK_ROLLINGPOLICY_TOTAL_SIZE_CAP: 100MB
+      JAVA_TOOL_OPTIONS: "-DJM.LOG.PATH=/app/logs -DJM.LOG.FILE.SIZE=10MB -DJM.LOG.RETAIN.COUNT=7"
+    # 运行期日志绑定挂载到宿主机固定目录（应用日志与 Nacos 客户端日志可直接查看）。
+    # 绑定挂载不继承镜像内目录属主；镜像基于 eclipse-temurin:17-jre（自带 ubuntu=1000:1000），
+    # useradd 创建的 appuser 实际是 uid/gid 1001，首次部署前需在宿主机预创建目录并授权，
+    # 否则 /app/logs 不可写，app.log 与 nacos/ 日志会静默缺失（容器仍显示 healthy）：
+    #   mkdir -p /data/docker/dep-cloud/dep-data-task-adapter/logs
+    #   chown -R 1001:1001 /data/docker/dep-cloud/dep-data-task-adapter/logs
+    volumes:
+      - /data/docker/dep-cloud/dep-data-task-adapter/logs:/app/logs
     healthcheck:
       test: ["CMD-SHELL", "curl -sS -o /dev/null --max-time 4 http://127.0.0.1:${DATA_TASK_ADAPTER_PORT:-}/ || exit 1"]
       interval: 30s
       timeout: 5s
       start_period: 40s
       retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   data-task:
-    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.13
+    image: harbor.cpcwdev.com/data-task-system/data-task:1.0.15
     container_name: data-task
     restart: unless-stopped
     depends_on:
@@ -86,4 +107,9 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
